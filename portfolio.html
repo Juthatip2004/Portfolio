@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ✅ Palette: #001F3F #3A6D8C #6A9AB0 #EAD8B1 -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Prompt", "sans-serif"] },
+            colors: {
+              ink: "#001F3F",
+              primary: "#3A6D8C",
+              accent: "#6A9AB0",
+              soft: "#EAD8B1",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        background:
+          radial-gradient(900px 520px at 18% 12%, rgba(106,154,176,.35), transparent 58%),
+          radial-gradient(900px 520px at 82% 88%, rgba(58,109,140,.25), transparent 62%),
+          linear-gradient(180deg, rgba(234,216,177,.20) 0%, #ffffff 45%, rgba(234,216,177,.18) 100%);
+      }
+
+      ::-webkit-scrollbar { width: 10px; }
+      ::-webkit-scrollbar-track { background: rgba(255,255,255,.65); }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(58,109,140,.42);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(58,109,140,.62); }
+
+      .glass{
+        background: rgba(255,255,255,.72);
+        border: 1px solid rgba(0,31,63,.12);
+        box-shadow: 0 18px 40px rgba(0,31,63,.14);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .divider{
+        background: linear-gradient(90deg, #6A9AB0, #3A6D8C);
+      }
+
+      .link-hover:hover { color: #3A6D8C; }
+    </style>
+  </head>
+
+  <body class="text-ink font-sans antialiased">
+    <nav class="fixed w-full z-50 glass">
+      <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#home" class="text-2xl font-bold tracking-wide text-ink">
+          <span class="text-primary">PORTFOLIO</span>
+        </a>
+
+        <!-- Desktop menu -->
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-700">
+          <a href="#home" class="link-hover">Home</a>
+          <a href="#about" class="link-hover">About</a>
+          <a href="#skills" class="link-hover">Skills</a>
+          <a href="#education" class="link-hover">Education</a>
+          <a href="#projects" class="link-hover">Projects</a>
+          <a href="#contact" class="link-hover">Contact</a>
+        </div>
+
+        <!-- Mobile button -->
+        <button
+          id="menuBtn"
+          class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200/70 bg-white/60 hover:bg-white/80 transition"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <!-- icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile dropdown -->
+      <div id="mobileMenu" class="md:hidden hidden">
+        <div class="mx-6 mb-4 rounded-2xl border border-slate-200/70 bg-white/70 shadow-lg backdrop-blur p-3">
+          <a href="#home" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">Home</a>
+          <a href="#about" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">About</a>
+          <a href="#skills" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">Skills</a>
+          <a href="#education" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">Education</a>
+          <a href="#projects" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">Projects</a>
+          <a href="#contact" class="block px-4 py-3 rounded-xl hover:bg-slate-50 link-hover">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="home" 
+     class="min-h-screen flex items-center justify-center pt-24 relative overflow-hidden">
+      <div class="flex flex-col items-center text-center gap-10">
+        <div class="relative inline-block">
+          <div class="absolute -right-4 top-4 w-full h-full border-2 border-accent/70 rounded-2xl"></div>
+          <img
+            src="noey3.png"
+            alt="Juthatip"
+            class="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 object-cover rounded-2xl shadow-2xl"
+            onerror="this.src='https://via.placeholder.com/500x500?text=YOUR+PHOTO';"
+          />
+        </div>
+        <div class="space-y-2">
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-ink">
+            ดิฉันชื่อ นางสาวจุฑาทิพย์ พิมพ์แพน
+          </h1>
+          <p class="text-slate-700 text-base sm:text-lg">
+            นักศึกษาสาขาวิทยาการคอมพิวเตอร์
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 relative overflow-hidden bg-[#F6EDDC]">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-ink mb-4">About Me</h2>
+          <div class="w-20 h-1 divider mx-auto rounded-full"></div>
+        </div>
+
+        <div class="flex flex-col items-center gap-12">
+          <div class="max-w-3xl glass rounded-2xl p-8 text-slate-700 leading-relaxed">
+            <p>
+              นักศึกษาสาขาวิทยาการคอมพิวเตอร์ ผู้มีความสนใจด้านการออกแบบ UX/UI และการพัฒนา
+              Front-end มีความตั้งใจในการออกแบบเว็บไซต์ให้มีความสวยงาม ใช้งานง่าย และตอบโจทย์ผู้ใช้งาน
+              พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ และพัฒนาทักษะอย่างต่อเนื่อง เพื่อเติบโตในสายงานด้านการพัฒนาเว็บไซต์
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 relative overflow-hidden">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-14">
+          <h2 class="text-3xl md:text-4xl font-bold text-ink">Skill</h2>
+          <p class="text-slate-600 mt-2">Hard Skills และ Soft Skills</p>
+          <div class="w-20 h-1 divider mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- HARD SKILLS -->
+          <div class="rounded-2xl glass p-7">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-xl font-bold text-ink">Hard Skills</h3>
+                <p class="text-sm text-slate-600">ทักษะด้านเทคนิค</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary"
+                >Tech</span
+              >
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >HTML</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >CSS</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >JavaScript</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >Tailwind CSS</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >UX/UI Design</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >Figma</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >PHP</span
+              >
+              <span class="px-3 py-1 rounded-full bg-white/70 border text-sm text-slate-700"
+                >MySQL</span
+              >
+            </div>
+          </div>
+
+          <!-- SOFT SKILLS -->
+          <div class="rounded-2xl glass p-7">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="text-xl font-bold text-ink">Soft Skills</h3>
+                <p class="text-sm text-slate-600">ทักษะด้านการทำงานและการสื่อสาร</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-accent/25 text-primary"
+                >People</span
+              >
+            </div>
+
+            <ul class="space-y-3 text-slate-700">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-primary"></span>
+                <p>แก้ปัญหาเป็นขั้นตอนและหาทางออกที่เหมาะสม</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-primary"></span>
+                <p>สื่อสารชัดเจน รับฟัง และทำงานร่วมกับผู้อื่นได้</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-primary"></span>
+                <p>ทำงานเป็นทีม แบ่งหน้าที่และช่วยกันให้สำเร็จ</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-primary"></span>
+                <p>วางแผนเวลา ส่งงานตามกำหนด</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-primary"></span>
+                <p>พร้อมเรียนรู้สิ่งใหม่และพัฒนาตัวเองต่อเนื่อง</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="py-24 relative overflow-hidden bg-[#F6EDDC]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-soft/25 to-transparent"></div>
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-ink">Education History</h2>
+          <p class="text-slate-600 mt-2">ประวัติการศึกษาและผลการเรียน</p>
+          <div class="w-20 h-1 divider mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto glass rounded-2xl overflow-hidden">
+          <!-- GPA card -->
+          <div class="p-8">
+            <div class="mt-2 bg-white/70 border border-slate-100 rounded-xl px-5 py-4 text-slate-600 text-sm">
+              <span id="eduNote">เลือก Year และ Semester เพื่อดูรายวิชาและเกรด</span>
+              <span class="font-semibold text-slate-700"> GPA </span>
+              <span id="termGpa" class="font-bold text-primary">0.00</span>
+            </div>
+
+            <!-- filters -->
+            <div class="mt-6 grid md:grid-cols-2 gap-4">
+              <div class="relative">
+                <select
+                  id="yearSelect"
+                  class="w-full appearance-none rounded-xl border border-slate-200 bg-white/80 px-4 py-3 pr-10 text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
+                ></select>
+                <span
+                  class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  >▾</span
+                >
+              </div>
+
+              <div class="relative">
+                <select
+                  id="semSelect"
+                  class="w-full appearance-none rounded-xl border border-slate-200 bg-white/80 px-4 py-3 pr-10 text-slate-700 focus:outline-none focus:ring-2 focus:ring-accent/40"
+                ></select>
+                <span
+                  class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                  >▾</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- table -->
+          <div class="border-t border-slate-200">
+            <div class="px-8 py-4 flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span>รายวิชา</span>
+              <span>เกรด</span>
+            </div>
+
+            <div id="subjectList" class="divide-y divide-slate-100"></div>
+
+            <!-- Cumulative GPA -->
+            <div class="border-t border-slate-200 px-8 py-6 bg-white/70">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-slate-700">เกรดเฉลี่ยรวม (Cumulative GPA)</span>
+                <span id="cgpaValue" class="text-2xl font-bold text-primary">0.00</span>
+              </div>
+
+              <div class="mt-3 h-2 rounded-full bg-slate-200 overflow-hidden">
+                <div id="cgpaBar" class="h-full w-[0%] divider"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-20">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-ink">Projects</h2>
+          <div class="w-20 h-1 divider mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <a
+            href="https://comsci-rmutp.com/2568gp35/KINBURGER.php"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="kin.png"
+              alt="KIN BURGER"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">KIN BURGER มินิโปรเจกต์ที่ทำร่วมกับเพื่อน</h3>
+            </div>
+          </a>
+
+          <a
+            href="https://comsci-rmutp.com/661213/index.html"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="pri.png"
+              alt="Portfolio Website"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">Portfolio Website</h3>
+            </div>
+          </a>
+
+          <a
+            href="https://comsci-rmutp.com/661213/Workshop2.html"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="pro2.png"
+              alt="Portfolio Website"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">Portfolio Website ขนาดโทรศัพท์</h3>
+            </div>
+          </a>
+
+          <a
+            href="https://www.figma.com/design/AvD1QG4Rxum8UmedrpkwC4/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-Mockup?node-id=0-1&p=f"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="mokup.png"
+              alt="Mountain Camp UX/UI"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">Mountain Camp ออกแบบ UX/UI แอปพลิเคชันจองที่พัก</h3>
+            </div>
+          </a>
+
+          <a
+            href="https://www.figma.com/proto/AvD1QG4Rxum8UmedrpkwC4/%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-Mockup?node-id=3-3&starting-point-node-id=3%3A3&t=RUacpVpFDnQYbvwG-1"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="potro.png"
+              alt="Mountain Camp Prototype"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">Mountain Camp ออกแบบ UX/UI แอปพลิเคชันจองที่พัก</h3>
+            </div>
+          </a>
+
+          <a
+            href="https://www.comsci-rmutp.com/661213/master.php"
+            target="_blank"
+            rel="noopener"
+            class="group relative overflow-hidden rounded-2xl shadow-lg bg-white/70 border border-slate-100"
+          >
+            <img
+              src="sql.png"
+              alt="Database Practice"
+              class="h-64 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#001F3F]/75 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-0 p-6">
+              <h3 class="text-white text-xl font-extrabold">ฝึกการใช้ฐานข้อมูล</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-[#F6EDDC]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-soft/25 to-transparent"></div>
+      <div class="container mx-auto px-6 max-w-2xl">
+        <h2 class="text-center text-4xl font-bold text-ink mb-3">Contact</h2>
+        <p class="text-center text-slate-600 mb-10">ช่องทางการติดต่อ</p>
+        <div class="w-20 h-1 divider mx-auto rounded-full mb-10"></div>
+
+        <div class="space-y-4">
+          <a
+            href="mailto:juthatip-p@rmutp.ac.th"
+            class="group flex items-center gap-4 rounded-2xl glass px-5 py-4 hover:shadow-md transition"
+          >
+            <span class="w-12 h-12 rounded-full overflow-hidden bg-accent/25 flex items-center justify-center">
+              <img
+                src="./email.jpg"
+                alt="mail"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/28?text=?';"
+              />
+            </span>
+            <span class="text-[15px] font-semibold text-ink group-hover:text-primary">
+              juthatip-p@rmutp.ac.th
+            </span>
+          </a>
+
+          <a
+            href="tel:0638167297"
+            class="group flex items-center gap-4 rounded-2xl glass px-5 py-4 hover:shadow-md transition"
+          >
+            <span class="w-12 h-12 rounded-full overflow-hidden bg-accent/25 flex items-center justify-center">
+              <img
+                src="./tel.png"
+                alt="phone"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/28?text=?';"
+              />
+            </span>
+            <span class="text-[15px] font-semibold text-ink group-hover:text-primary">
+              063-816-7297
+            </span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/juthatip.pimpan?locale=th_TH"
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-4 rounded-2xl glass px-5 py-4 hover:shadow-md transition"
+          >
+            <span class="w-12 h-12 rounded-full overflow-hidden bg-accent/25 flex items-center justify-center">
+              <img
+                src="./facebook.jpg"
+                alt="Facebook"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/28?text=?';"
+              />
+            </span>
+            <span class="text-[15px] font-semibold text-ink group-hover:text-primary">
+              Juthatip Pimpan
+            </span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/no.oey_039/"
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-4 rounded-2xl glass px-5 py-4 hover:shadow-md transition"
+          >
+            <span class="w-12 h-12 rounded-full overflow-hidden bg-accent/25 flex items-center justify-center">
+              <img
+                src="./instagram.png"
+                alt="Instagram"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/28?text=?';"
+              />
+            </span>
+            <span class="text-[15px] font-semibold text-ink group-hover:text-primary">
+              no.oey_039
+            </span>
+          </a>
+
+          <a
+            href="https://share.google/I3ofVmdyBYWt5vrVG"
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-4 rounded-2xl glass px-5 py-4 hover:shadow-md transition"
+          >
+            <span class="w-12 h-12 rounded-full overflow-hidden bg-accent/25 flex items-center justify-center">
+              <img
+                src="./map.jpg"
+                alt="Map"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/28?text=?';"
+              />
+            </span>
+            <span class="text-[15px] font-semibold text-ink group-hover:text-primary">
+              มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SCRIPT (ของเดิมครบ) -->
+    <script>
+      const educationData = {
+        "ปีการศึกษาที่ 1 2566": {
+          "ภาคการศึกษาที่ 1": {
+            gpa: 3.6,
+            subjects: [
+              { name: "ภาษาไทยเพื่อการสื่อสาร", grade: "A", credit: 3 },
+              { name: "ภาษาอังกฤษเพื่อการเรียนรู้", grade: "C", credit: 3 },
+              { name: "การพัฒนาบุคลิกภาพ", grade: "A", credit: 3 },
+              { name: "ลีลาศ", grade: "A", credit: 1 },
+              { name: "การเขียนโปรแกรมคอมพิวเตอร์", grade: "A", credit: 3 },
+              { name: "วิทยาการคอมพิวเตอร์เบื้องต้น", grade: "B+", credit: 3 },
+              { name: "ตรรกะดิจิทัล", grade: "A", credit: 3 },
+            ],
+          },
+          "ภาคการศึกษาที่ 2": {
+            gpa: 3.82,
+            subjects: [
+              { name: "ทักษะการสื่อสารด้วยภาษาอังกฤษ", grade: "A", credit: 3 },
+              { name: "นันทนาการ", grade: "A", credit: 1 },
+              { name: "วิทยาศาสตร์ในชีวิตประจำวัน", grade: "A", credit: 3 },
+              { name: "โลกในศตวรรษที่ 21", grade: "B", credit: 2 },
+              { name: "การพัฒนาตนเพื่ออาชีพ", grade: "A", credit: 2 },
+              { name: "คณิตศาสตร์ดิสครีต", grade: "B+", credit: 3 },
+              { name: "ฟิสิกส์สำหรับนักวิทยาการคอมพิวเตอร์", grade: "A", credit: 3 },
+              { name: "ระบบปฏิบัติการ", grade: "A", credit: 3 },
+            ],
+          },
+        },
+
+        "ปีการศึกษาที่ 2 2567": {
+          "ภาคการศึกษาที่ 1": {
+            gpa: 3.57,
+            subjects: [
+              { name: "ภาษาอังกฤษเพื่ออาชีพ", grade: "A", credit: 3 },
+              { name: "แคลคูลัสสำหรับนักวิทยาการคอมพิวเตอร์", grade: "B", credit: 3 },
+              { name: "ระบบสารสนเทศ", grade: "B+", credit: 3 },
+              { name: "ปฏิสัมพันธ์ระหว่างมนุษย์กับคอมพิวเตอร์", grade: "A", credit: 3 },
+              { name: "ระบบฐานข้อมูล", grade: "B", credit: 3 },
+              { name: "โครงสร้างข้อมูลและการวิเคราะห์ขั้นตอนวิธี", grade: "A", credit: 3 },
+              { name: "การพัฒนาซอฟแวร์เชิงอ็อบเจกต์", grade: "B+", credit: 3 },
+            ],
+          },
+          "ภาคการศึกษาที่ 2": {
+            gpa: 3.75,
+            subjects: [
+              { name: "การสนทนาภาษาอังกฤษ", grade: "A", credit: 3 },
+              { name: "สิ่งแวดล้อมและการจัดการทรัพยากร", grade: "A", credit: 3 },
+              { name: "ระเบียบวิธีเชิงตัวเลข", grade: "A", credit: 3 },
+              { name: "การวิเคราะห์และออกแบบระบบ", grade: "A", credit: 3 },
+              { name: "การพัฒนาซอฟแวร์ประยุกต์", grade: "A", credit: 3 },
+              { name: "องค์ประกอบและสถาปัตยกรรมคอมพิวเตอร์", grade: "C+", credit: 3 },
+            ],
+          },
+        },
+
+        "ปีการศึกษาที่ 3 2568": {
+          "ภาคการศึกษาที่ 1": {
+            gpa: 3.66,
+            subjects: [
+              { name: "สัมมนาทางวิทยาการคอมพิวเตอร์", grade: "A", credit: 3 },
+              { name: "ภาษาการเขียนโปรแกรม", grade: "B", credit: 3 },
+              { name: "การสื่อสารข้อมูลและเครือข่าย", grade: "B", credit: 3 },
+              { name: "การเขียนโปรแกรมประยุกต์บนเว็บ", grade: "A", credit: 3 },
+              { name: "ภาษาโปรแกรมทางเลือก", grade: "A", credit: 3 },
+              { name: "หลักสถิติ", grade: "A", credit: 3 },
+            ],
+          },
+          "ภาคการศึกษาที่ 2": { note: "ยังไม่มีข้อมูลภาคการศึกษาที่ 2", subjects: [] },
+        },
+
+        "ปีการศึกษาที่ 4 2569": {
+          "ภาคการศึกษาที่ 1": { note: "ยังไม่มีข้อมูลปี 4 เทอม 1", subjects: [] },
+          "ภาคการศึกษาที่ 2": { note: "ยังไม่มีข้อมูลปี 4 เทอม 2", subjects: [] },
+        },
+      };
+
+      const gradePoint = {
+        A: 4.0,
+        "B+": 3.5,
+        B: 3.0,
+        "C+": 2.5,
+        C: 2.0,
+        "D+": 1.5,
+        D: 1.0,
+        F: 0.0,
+      };
+
+      // ✅ ใส่เกรดเฉลี่ยรวมเองตรงนี้
+      const MANUAL_CGPA = 3.68; // << เปลี่ยนเป็นของจริง
+
+      const yearSelect = document.getElementById("yearSelect");
+      const semSelect = document.getElementById("semSelect");
+      const subjectList = document.getElementById("subjectList");
+      const eduNote = document.getElementById("eduNote");
+      const cgpaValue = document.getElementById("cgpaValue");
+      const cgpaBar = document.getElementById("cgpaBar");
+      const termGpa = document.getElementById("termGpa");
+
+      function buildYearOptions() {
+        yearSelect.innerHTML = "";
+        Object.keys(educationData).forEach((y) => {
+          const opt = document.createElement("option");
+          opt.value = y;
+          opt.textContent = y;
+          yearSelect.appendChild(opt);
+        });
+      }
+
+      function buildSemesterOptions(year) {
+        semSelect.innerHTML = "";
+        Object.keys(educationData[year] || {}).forEach((s) => {
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = s;
+          semSelect.appendChild(opt);
+        });
+      }
+
+      function renderRows(subjects) {
+        subjectList.innerHTML = "";
+        subjects.forEach((s) => {
+          const row = document.createElement("div");
+          row.className = "px-8 py-4 flex items-center justify-between";
+          row.innerHTML = `
+            <div class="text-slate-700">${s.name}</div>
+            <div class="min-w-[44px] text-center text-xs font-bold px-3 py-1 rounded-lg bg-white/70 border text-slate-700">
+              ${s.grade}
+            </div>
+          `;
+          subjectList.appendChild(row);
+        });
+      }
+
+      function updateUI() {
+        const year = yearSelect.value;
+        const sem = semSelect.value;
+        const data = educationData?.[year]?.[sem];
+
+        eduNote.textContent = data?.note || "";
+        termGpa.textContent = data && typeof data.gpa === "number" ? data.gpa.toFixed(2) : "—";
+
+        if (!data || !data.subjects || data.subjects.length === 0) {
+          subjectList.innerHTML = `
+            <div class="px-8 py-8 text-center text-slate-500">
+              ยังไม่มีข้อมูลรายวิชา
+            </div>
+          `;
+          return;
+        }
+
+        renderRows(data.subjects);
+      }
+
+      function updateCGPA() {
+        const cgpa = Number(MANUAL_CGPA) || 0;
+        cgpaValue.textContent = cgpa.toFixed(2);
+        cgpaBar.style.width = Math.max(0, Math.min(100, (cgpa / 4) * 100)) + "%";
+      }
+
+      // init
+      buildYearOptions();
+      buildSemesterOptions(yearSelect.value);
+      updateUI();
+      updateCGPA();
+
+      yearSelect.addEventListener("change", () => {
+        buildSemesterOptions(yearSelect.value);
+        updateUI();
+      });
+
+      semSelect.addEventListener("change", updateUI);
+    </script>
+
+    <script>
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      function closeMenu() {
+        mobileMenu.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        const open = !mobileMenu.classList.contains("hidden");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // กดเมนูแล้วให้ปิดเอง
+      mobileMenu.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeMenu);
+      });
+
+      // ถ้าหมุนจอ/ขยายเป็น desktop แล้ว ให้ปิดเมนูมือถือทิ้ง
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 768) closeMenu();
+      });
+    </script>
+
+  <button
+      id="backToTop"
+      type="button"
+      aria-label="Back to top"
+      class="fixed right-3 top-1/2 -translate-y-1/2 z-[60]
+            hidden flex-col items-center justify-center
+            rounded-full bg-white/90 px-3 py-4
+            text-[11px] font-extrabold text-ink
+            shadow-lg ring-1 ring-slate-200 backdrop-blur
+            hover:bg-white transition"
+    >
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-soft text-ink text-base">
+        ↑
+      </span>
+    </button>
+
+    <script>
+      const backToTop = document.getElementById("backToTop");
+
+      if (backToTop) {
+        function toggleBackToTop() {
+          if (window.scrollY > 300) {
+            backToTop.classList.remove("hidden");
+            backToTop.classList.add("flex");
+          } else {
+            backToTop.classList.add("hidden");
+            backToTop.classList.remove("flex");
+          }
+        }
+
+        window.addEventListener("scroll", toggleBackToTop);
+        toggleBackToTop();
+
+        backToTop.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    </script>
+
+  </body>
+</html>
